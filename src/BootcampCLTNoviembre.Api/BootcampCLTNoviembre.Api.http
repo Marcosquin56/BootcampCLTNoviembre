@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:8080
+@products = {{baseUrl}}/api/v1/products
+
+### Listar con búsqueda y paginación
+GET {{products}}?search=mesa&page=1&pageSize=10
+
+### Crear
+# @name crear
+POST {{products}}
+Content-Type: application/json
+
+{
+  "name": "Mesa de roble",
+  "description": "Mesa de 1,60 m",
+  "price": 350000.50,
+  "stock": 8
+}
+
+### Obtener por id
+GET {{products}}/{{crear.response.body.$.id}}
+
+### Actualizar
+PUT {{products}}/{{crear.response.body.$.id}}
+Content-Type: application/json
+
+{
+  "name": "Mesa de roble",
+  "description": "Mesa de 1,80 m",
+  "price": 390000,
+  "stock": 5
+}
+
+### Nombre repetido (409)
+POST {{products}}
+Content-Type: application/json
+
+{
+  "name": "MESA DE ROBLE",
+  "price": 1,
+  "stock": 1
+}
+
+### Precio negativo (422)
+POST {{products}}
+Content-Type: application/json
+
+{
+  "name": "Silla",
+  "price": -10,
+  "stock": 1
+}
+
+### Eliminar
+DELETE {{products}}/{{crear.response.body.$.id}}
