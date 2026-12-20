@@ -1,0 +1,11 @@
+La API quedó instalada en el namespace {{ .Release.Namespace }}.
+
+Para abrirla:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-api 8080:{{ .Values.service.port }}
+  http://localhost:8080/scalar
+{{- if .Values.seq.enabled }}
+
+Para abrir Seq:
+  kubectl -n {{ .Release.Namespace }} port-forward svc/{{ .Release.Name }}-seq 8081:80
+  http://localhost:8081
+{{- end }}

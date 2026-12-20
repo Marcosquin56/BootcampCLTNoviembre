@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: products-api-config
+  namespace: bootcamp
+data:
+  POSTGRES_HOST: postgres
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: products
+  POSTGRES_USER: postgres
+  APPLY_MIGRATIONS: "true"
+  SEQ_SERVER_URL: http://seq:5341
+  RATE_LIMIT_READS: "100"
+  RATE_LIMIT_WRITES: "30"
+  RATE_LIMIT_WINDOW_SECONDS: "60"

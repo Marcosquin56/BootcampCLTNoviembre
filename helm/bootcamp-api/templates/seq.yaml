@@ -1,0 +1,88 @@
+{{- if .Values.seq.enabled }}
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-seq-data
+  labels:
+    {{- include "bootcamp-api.labels" . | nindent 4 }}
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: {{ .Values.seq.storage }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-seq
+  labels:
+    {{- include "bootcamp-api.labels" . | nindent 4 }}
+    app.kubernetes.io/component: seq
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      {{- include "bootcamp-api.selector" . | nindent 6 }}
+      app.kubernetes.io/component: seq
+  template:
+    metadata:
+      labels:
+        {{- include "bootcamp-api.selector" . | nindent 8 }}
+        app.kubernetes.io/component: seq
+    spec:
+      containers:
+        - name: seq
+          image: {{ .Values.seq.image }}
+          env:
+            - name: ACCEPT_EULA
+              value: "Y"
+            - name: SEQ_FIRSTRUN_ADMINPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-secret
+                  key: SEQ_ADMIN_PASSWORD
+          ports:
+            - name: ui
+              containerPort: 80
+            - name: ingestion
+              containerPort: 5341
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: ui
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-seq-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-seq
+  labels:
+    {{- include "bootcamp-api.labels" . | nindent 4 }}
+spec:
+  selector:
+    {{- include "bootcamp-api.selector" . | nindent 4 }}
+    app.kubernetes.io/component: seq
+  ports:
+    - name: ui
+      port: 80
+      targetPort: ui
+    - name: ingestion
+      port: 5341
+      targetPort: ingestion
+{{- end }}

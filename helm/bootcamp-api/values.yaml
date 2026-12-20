@@ -1,0 +1,40 @@
+image:
+  repository: bootcamp-api
+  tag: latest
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+rateLimit:
+  reads: 100
+  writes: 30
+  windowSeconds: 60
+
+postgres:
+  image: postgres:17-alpine
+  database: products
+  user: postgres
+  storage: 1Gi
+
+seq:
+  enabled: true
+  image: datalust/seq:2026.2.17959
+  storage: 1Gi
+
+# Las claves no se guardan acá. Se pasan al instalar:
+#   --set secret.postgresPassword=... --set secret.seqAdminPassword=...
+secret:
+  postgresPassword: ""
+  seqAdminPassword: ""
