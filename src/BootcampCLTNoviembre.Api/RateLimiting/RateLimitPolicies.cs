@@ -8,7 +8,6 @@ public static class RateLimitPolicies
     public const string Reads = "reads";
     public const string Writes = "writes";
 
-    // Límite por IP con ventana fija. Los valores se cambian con variables de entorno.
     public static IServiceCollection AddRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
         var reads = configuration.GetValue("RATE_LIMIT_READS", 100);

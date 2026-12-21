@@ -14,7 +14,6 @@ public static class LoggingExtensions
             config
                 .MinimumLevel.Information()
                 .MinimumLevel.Override("Microsoft.AspNetCore", LogEventLevel.Warning)
-                // Los errores de EF y del health check ya quedan registrados por la API con su excepción.
                 .MinimumLevel.Override("Microsoft.EntityFrameworkCore", LogEventLevel.Fatal)
                 .MinimumLevel.Override("Microsoft.Extensions.Diagnostics.HealthChecks", LogEventLevel.Fatal)
                 .Enrich.FromLogContext()
@@ -23,7 +22,6 @@ public static class LoggingExtensions
                 .Enrich.WithProperty("Application", "BootcampCLTNoviembre.Api")
                 .WriteTo.Console();
 
-            // Sin SEQ_SERVER_URL los logs quedan solo en consola.
             if (!string.IsNullOrWhiteSpace(seqUrl))
                 config.WriteTo.Seq(seqUrl, apiKey: builder.Configuration["SEQ_API_KEY"]);
         });
@@ -31,7 +29,6 @@ public static class LoggingExtensions
         return builder;
     }
 
-    // Un evento por solicitud, con el nivel según el código de respuesta.
     public static IApplicationBuilder UseRequestLogging(this IApplicationBuilder app) =>
         app.UseSerilogRequestLogging(options =>
         {
@@ -41,7 +38,6 @@ public static class LoggingExtensions
                 var status = context.Response.StatusCode;
                 if (exception is not null || status >= 500) return LogEventLevel.Error;
                 if (status >= 400) return LogEventLevel.Warning;
-                // Las sondas de Kubernetes llegan cada pocos segundos: si responden bien no se registran.
                 return context.Request.Path.StartsWithSegments("/health") ? LogEventLevel.Verbose : LogEventLevel.Information;
             };
             options.EnrichDiagnosticContext = (diagnostic, context) =>

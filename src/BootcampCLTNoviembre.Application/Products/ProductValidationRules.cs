@@ -3,7 +3,6 @@ using FluentValidation;
 
 namespace BootcampCLTNoviembre.Application.Products;
 
-// Datos que tienen en común crear y actualizar un producto.
 public interface IProductData
 {
     string Name { get; }
@@ -12,7 +11,6 @@ public interface IProductData
     int Stock { get; }
 }
 
-// Reglas de formato. Los valores negativos los rechaza el dominio como regla de negocio (422).
 internal sealed class ProductDataValidator : AbstractValidator<IProductData>
 {
     public ProductDataValidator()

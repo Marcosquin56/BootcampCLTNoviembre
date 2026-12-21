@@ -8,7 +8,6 @@ using Serilog;
 
 namespace BootcampCLTNoviembre.Api.ExceptionHandling;
 
-// Convierte cualquier excepción en ProblemDetails sin exponer detalles internos.
 internal sealed class GlobalExceptionHandler(IProblemDetailsService problemDetails, ILogger<GlobalExceptionHandler> logger)
     : IExceptionHandler
 {
@@ -30,7 +29,6 @@ internal sealed class GlobalExceptionHandler(IProblemDetailsService problemDetai
 
         var status = problem.Status!.Value;
 
-        // El motivo queda en el evento de la solicitud. Los 5xx se registran además con la excepción completa.
         context.RequestServices.GetRequiredService<IDiagnosticContext>().Set("ErrorDetail", problem.Detail);
         if (status >= 500)
             logger.LogError(exception, "Error {StatusCode} en {Method} {Path}", status, context.Request.Method, context.Request.Path);

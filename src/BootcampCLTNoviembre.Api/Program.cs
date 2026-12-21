@@ -23,11 +23,9 @@ builder.Services.AddHealthChecks()
 
 var app = builder.Build();
 
-// En Docker y Kubernetes la base se crea o actualiza al arrancar.
 if (app.Configuration.GetValue<bool>("APPLY_MIGRATIONS"))
     await app.Services.ApplyMigrationsAsync();
 
-// El log de solicitudes va primero para registrar el código final que recibe el cliente.
 app.UseRequestLogging();
 app.UseExceptionHandler();
 app.UseStatusCodePages();

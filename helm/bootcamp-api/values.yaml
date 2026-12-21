@@ -33,8 +33,6 @@ seq:
   image: datalust/seq:2026.2.17959
   storage: 1Gi
 
-# Las claves no se guardan acá. Se pasan al instalar:
-#   --set secret.postgresPassword=... --set secret.seqAdminPassword=...
 secret:
   postgresPassword: ""
   seqAdminPassword: ""

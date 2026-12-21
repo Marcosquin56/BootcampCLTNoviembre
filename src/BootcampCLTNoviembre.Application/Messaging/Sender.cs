@@ -3,7 +3,6 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace BootcampCLTNoviembre.Application.Messaging;
 
-// Busca el handler de cada request en el contenedor y lo ejecuta envuelto en los behaviors.
 internal sealed class Sender(IServiceProvider serviceProvider) : ISender
 {
     public Task<TResponse> Send<TResponse>(IRequest<TResponse> request, CancellationToken cancellationToken = default)
@@ -28,7 +27,6 @@ internal sealed class Sender(IServiceProvider serviceProvider) : ISender
 
             RequestHandlerDelegate<TResponse> next = () => handler.Handle(typedRequest, cancellationToken);
 
-            // El primer behavior registrado queda por fuera de todos.
             foreach (var behavior in services.GetServices<IPipelineBehavior<TRequest, TResponse>>().Reverse())
             {
                 var current = next;

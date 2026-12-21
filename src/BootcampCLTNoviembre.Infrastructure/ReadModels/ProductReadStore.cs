@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace BootcampCLTNoviembre.Infrastructure.ReadModels;
 
-// Consultas de solo lectura: sin seguimiento de cambios y proyectando a la respuesta.
 internal sealed class ProductReadStore(AppDbContext db) : IProductReadStore
 {
     public Task<ProductResponse?> GetByIdAsync(int id, CancellationToken cancellationToken) =>

@@ -12,8 +12,6 @@ public sealed class Product
     public int Id { get; private set; }
     public string Name { get; private set; } = string.Empty;
 
-    // Nombre en mayúsculas y sin espacios en los extremos. Tiene índice único,
-    // así "Mesa" y " mesa " cuentan como el mismo producto.
     public string NormalizedName { get; private set; } = string.Empty;
 
     public string? Description { get; private set; }

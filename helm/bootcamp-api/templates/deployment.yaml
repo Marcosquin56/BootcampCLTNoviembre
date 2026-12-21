@@ -17,7 +17,6 @@ spec:
         {{- include "bootcamp-api.selector" . | nindent 8 }}
         app.kubernetes.io/component: api
       annotations:
-        # Si cambia la configuración, los pods se reinician.
         checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
     spec:
       securityContext:

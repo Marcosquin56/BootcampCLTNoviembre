@@ -21,7 +21,6 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         }
         catch (DbUpdateException ex) when (ex.InnerException is PostgresException { SqlState: PostgresErrorCodes.UniqueViolation })
         {
-            // Dos altas simultáneas con el mismo nombre: el índice único decide.
             throw new ConflictException("Ya existe un producto con ese nombre.");
         }
     }

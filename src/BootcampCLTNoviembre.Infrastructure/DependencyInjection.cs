@@ -23,7 +23,6 @@ public static class DependencyInjection
         return services;
     }
 
-    // La conexión se arma con variables de entorno. La clave nunca está en el código ni en appsettings.
     private static string BuildConnectionString(IConfiguration configuration) => new NpgsqlConnectionStringBuilder
     {
         Host = configuration["POSTGRES_HOST"] ?? "localhost",
@@ -35,7 +34,6 @@ public static class DependencyInjection
         Timeout = 5
     }.ConnectionString;
 
-    // En Kubernetes la API puede arrancar antes que PostgreSQL: se reintenta en lugar de reiniciar el pod.
     public static async Task ApplyMigrationsAsync(this IServiceProvider services, int attempts = 10)
     {
         for (var attempt = 1; ; attempt++)
